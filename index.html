@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="obstrukt-wrapper">
+      <iframe
+        src="https://obstrukt.vercel.app/"
+        title="Obstrukt online"
+      ></iframe>
+    </div>
+    <div id="dumb-physics-wrapper">
+      <iframe
+        src="https://dumb-physics.vercel.app/"
+        title="Dumb physics"
+      ></iframe>
+    </div>
+
+    <div>
+      <iframe id="recursive-wrapper"></iframe>
+    </div>
+
+    <script>
+      const iframeEl = document.getElementById("recursive-wrapper");
+      const currentPage = location.pathname.split("/").pop();
+      const nextQueryValue = !location.search
+        ? 1
+        : Number(location.search.split("?").pop()) + 1;
+      if (nextQueryValue <= 1) {
+        iframeEl.src = `index.html?${nextQueryValue}`;
+      }
+
+      
+    </script>
+  </body>
+</html>
